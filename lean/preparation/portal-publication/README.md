@@ -26,3 +26,22 @@ The portal freezes the statement below and registers the exact [Lean target](../
     Index rows and columns from $0$ and require $A_{0,0}=0$. The endpoints of each horizontal bond $(i,j)$–$(i,j+1)$ and each antidiagonal bond $(i,j+1)$–$(i+1,j)$ contained in the array must have different values whose sum is not $5$. Vertical and main-diagonal neighbours are unrestricted. Reading row by row from left to right, each occurrence of $2$, $3$, or $4$ must have a strictly earlier $1$, and each occurrence of $3$ must have a strictly earlier $2$. The conditions allow colours to be absent.
     
     In Lean we put $a(0)=0$ and clear the denominator in $\mathbb{Z}[[x]]$. The denominator has degree-zero coefficient $1$, so it is invertible there.
+
+## Source attribution
+
+Authors: Colin Barker
+
+Location: In revision eight of OEIS A233254, the second entry in the Formula section gives the empirical generating function contributed by Colin Barker on 11 October 2018. The Name section describes the arrays and the Offset section starts the count at height one.
+
+R. H. Hardin defined and tabulated the sequence in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. Trureturing proves the identity for all heights in the cited theorem. Comparing coefficients gives the equivalent fourth-order recurrence with the initial values in the same OEIS entry.
+
+Previous manuscript commit: `323c598487f4f7fd3ccdea5bbe0c73ee37b34ed6`
+
+## 中文题面
+
+对每个正整数 $n$，令 $a(n)$ 为满足下述条件、元素取自 $\{0,1,2,3,4,5\}$ 的 $n\times 6$ 数组 $A$ 的数目。每个数组计数一次。证明或否证 Colin Barker 在 OEIS A233254 中给出的经验普通生成函数。
+
+$$
+\sum_{n\ge 1}a(n)x^n=
+\frac{8x(17-7488x+974848x^2-40108032x^3)}{(1-64x)(1-1600x+368640x^2-21233664x^3)}.
+$$
