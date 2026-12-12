@@ -28,11 +28,11 @@
         "authors": [
           "Colin Barker"
         ],
-        "locator": "OEIS A233254, FORMULA, second entry, “Empirical g.f.”, credited to Colin Barker on 11 October 2018. NAME specifies the arrays and OFFSET sets the first index to 1.",
+        "locator": "In revision eight of OEIS A233254, the second entry in the Formula section gives the empirical generating function contributed by Colin Barker on 11 October 2018. The Name section describes the arrays and the Offset section starts the count at height one.",
         "path": "README.md",
-        "prior_credit": "R. H. Hardin defined and tabulated the sequence in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. Trureturing proves it in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233254TriangleStrip.result at the cited revision. Coefficient comparison gives the equivalent initialized fourth-order recurrence in the same OEIS entry.",
-        "revision": "323c598487f4f7fd3ccdea5bbe0c73ee37b34ed6",
-        "sha256": "b467244619861116d316231f96a40c255b5dde4fc7ebaa968f53ad889eb09b8b"
+        "prior_credit": "R. H. Hardin defined and tabulated the sequence in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. Trureturing proves the identity for all heights in the cited theorem. Comparing coefficients gives the equivalent fourth-order recurrence with the initial values in the same OEIS entry.",
+        "revision": "bf8fc2a719cea3470c0229fba0183a10e03caa23",
+        "sha256": "e6de35b68351aa7098cbd8841e6a844c230fe312c2b2ddfcdab80c0bdfc2a0ac"
       },
       "state": "preparing",
       "target_digest": "583f365e36af5e8f43e0e32db86ba5e15ccee9c4721b6f9369518bd50c02fb03"
