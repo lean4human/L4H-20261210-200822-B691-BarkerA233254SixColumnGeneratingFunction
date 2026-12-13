@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays $A$ with entries in $\\{0,1,2,3,4,5\\}$ satisfying the conditions below. Count each array once.",
+      "id": "positive-height-array-count",
+      "lean_fragment": "private def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))\n\nnoncomputable def hardin233254Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (hardin233254Legal (n := n))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index rows and columns from $0$ and require $A_{0,0}=0$.",
+      "id": "top-left",
+      "lean_fragment": "private def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The endpoints of each horizontal bond $(i,j)$–$(i,j+1)$ and each antidiagonal bond $(i,j+1)$–$(i+1,j)$ contained in the array must have different values whose sum is not $5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The endpoints of each horizontal bond $(i,j)$–$(i,j+1)$ and each antidiagonal bond $(i,j+1)$–$(i+1,j)$ contained in the array must have different values whose sum is not $5$.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertical and main-diagonal neighbours are unrestricted.",
+      "id": "unrestricted-directions",
+      "lean_fragment": "private def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reading row by row from left to right, each occurrence of $2$, $3$, or $4$ must have a strictly earlier $1$, and each occurrence of $3$ must have a strictly earlier $2$.",
+      "id": "earlier-colours",
+      "lean_fragment": "private def hardin233254Earlier {n : ℕ} (A : Fin n × Fin 6 → Fin 6)\n    (i : Fin n) (j : Fin 6) (c : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = c\n\nprivate def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "右侧相邻格必为一，因为该格的颜色不能为零或五，且颜色二、三、四均须在一之后首次出现。颜色二至五可以缺席。",
+      "id": "forced-neighbour-and-optional-colours",
+      "lean_fragment": "private def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean we put $a(0)=0$ and clear the denominator in $\\mathbb{Z}[[x]]$. The denominator has degree-zero coefficient $1$, so it is invertible there.",
+      "id": "height-zero-and-formal-series",
+      "lean_fragment": "private def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))\n\nnoncomputable def hardin233254Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (hardin233254Legal (n := n))).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 64 * X) * (1 - 1600 * X + 368640 * X ^ 2 - 21233664 * X ^ 3) *\n    (PowerSeries.mk fun n => (hardin233254Count n : ℤ)) =\n      8 * X * (17 - 7488 * X + 974848 * X ^ 2 - 40108032 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays $A$ with entries in $\\{0,1,2,3,4,5\\}$ satisfying the conditions below. Count each array once. Prove or disprove Colin Barker’s empirical ordinary generating function in OEIS A233254.\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\n\\frac{8x(17-7488x+974848x^2-40108032x^3)}{(1-64x)(1-1600x+368640x^2-21233664x^3)}.\n$$",
+      "id": "generating-function-en",
+      "lean_fragment": "open PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 64 * X) * (1 - 1600 * X + 368640 * X ^ 2 - 21233664 * X ^ 3) *\n    (PowerSeries.mk fun n => (hardin233254Count n : ℤ)) =\n      8 * X * (17 - 7488 * X + 974848 * X ^ 2 - 40108032 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件、元素取自 $\\{0,1,2,3,4,5\\}$ 的 $n\\times 6$ 数组 $A$ 的数目。每个数组计数一次。证明或否证 Colin Barker 在 OEIS A233254 中给出的经验普通生成函数。\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\n\\frac{8x(17-7488x+974848x^2-40108032x^3)}{(1-64x)(1-1600x+368640x^2-21233664x^3)}.\n$$",
+      "id": "generating-function-zh",
+      "lean_fragment": "open PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 64 * X) * (1 - 1600 * X + 368640 * X ^ 2 - 21233664 * X ^ 3) *\n    (PowerSeries.mk fun n => (hardin233254Count n : ℤ)) =\n      8 * X * (17 - 7488 * X + 974848 * X ^ 2 - 40108032 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Comparing coefficients gives the equivalent fourth-order recurrence with the initial values in the same OEIS entry.",
+      "id": "equivalent-recurrence",
+      "lean_fragment": "open PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 64 * X) * (1 - 1600 * X + 368640 * X ^ 2 - 21233664 * X ^ 3) *\n    (PowerSeries.mk fun n => (hardin233254Count n : ℤ)) =\n      8 * X * (17 - 7488 * X + 974848 * X ^ 2 - 40108032 * X ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-254c3b7eff58afb0447ea7bfb02db705468b180b",
+  "reading": {
+    "en": {
+      "contribution": "The rational ordinary generating function determines every positive-height count. Its denominator gives the fourth-order recurrence from height five using the first four counts.",
+      "credit": "R. H. Hardin defined and tabulated OEIS A233254 and recorded its empirical recurrence in 2013. Colin Barker added the empirical generating function on 11 October 2018. The cited Trureturing theorem proves the identity for the same literal count at every height. https://oeis.org/history?seq=A233254 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L861-L899",
+      "motivation": "Count rectangular arrays of six columns whose horizontal and antidiagonal neighbors have neither equal nor complementary colors. The row-major conditions specify the color labeling.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays $A$ with entries in $\\{0,1,2,3,4,5\\}$ satisfying the conditions below. Count each array once. Prove or disprove Colin Barker’s empirical ordinary generating function in OEIS A233254.\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\n\\frac{8x(17-7488x+974848x^2-40108032x^3)}{(1-64x)(1-1600x+368640x^2-21233664x^3)}.\n$$",
+      "title": "Barker’s generating-function conjecture for six-column colour arrays (OEIS A233254)"
+    },
+    "zh": {
+      "contribution": "这个有理普通生成函数确定所有正高度的计数。展开分母可得从高度五开始、以前四项为初值的四阶递推。",
+      "credit": "R. H. Hardin 于 2013 年定义并制表 OEIS A233254，同时记录了经验递推。Colin Barker 于 2018 年 10 月 11 日补充了经验生成函数。所引 Trureturing 定理对相同的逐数组计数证明了涵盖全部高度的恒等式。https://oeis.org/history?seq=A233254 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L861-L899",
+      "motivation": "对六列矩形数组计数，要求水平和反对角相邻格的颜色既不相同也不互补。逐行读取时的先后条件确定颜色的标号。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件、元素取自 $\\{0,1,2,3,4,5\\}$ 的 $n\\times 6$ 数组 $A$ 的数目。每个数组计数一次。证明或否证 Colin Barker 在 OEIS A233254 中给出的经验普通生成函数。\n\n$$\n\\sum_{n\\ge 1}a(n)x^n=\n\\frac{8x(17-7488x+974848x^2-40108032x^3)}{(1-64x)(1-1600x+368640x^2-21233664x^3)}.\n$$",
+      "title": "Barker 的六列着色数组生成函数猜想（OEIS A233254）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200822-B691-BarkerA233254SixColumnGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "At height zero the first-cell existential fails. At height one the inter-row test has an empty range. The right neighbor of the first cell is 1 at every positive height. Both the numerator and the target series have zero constant coefficient.",
+    "correspondence": {
+      "conclusion": "The ordinary generating function of these positive-height counts is Barker’s displayed rational function.",
+      "correspondence": "The Lean proposition uses a(0)=0 and multiplies by the denominator in ℤ[[x]]. The denominator is a unit because its constant coefficient is 1. The English and Chinese formulas have the same literal coefficients and signs.",
+      "definitions": "An n-by-six array is a function from the row and column indices to colors 0 through 5. The count is a filtered finite cardinality over normalized arrays.",
+      "hypotheses": "The upper-left color is 0. Horizontal and antidiagonal bonds require distinct colors with sum unequal to 5. In row-major order each 2, 3 or 4 requires a preceding 1, and each 3 requires a preceding 2.",
+      "reviewer": "site-review-FxW8EDRJqHfTJjE04mLI1wwBZwhpUx-xZKip2XqGiZg",
+      "scope": "The source formula and target concern all heights of the fixed width six. The pinned result proves precisely this identity for its literal filtered count. Coefficient comparison recovers the equivalent first FORMULA entry with the first four positive terms as initial conditions. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L232-L255 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L861-L899",
+      "source_statement": "OEIS A233254 revision 8, NAME and OFFSET, and FORMULA item 2, signed Colin Barker on 11 October 2018. The frozen bilingual manuscript poses the empirical identity as a prove-or-disprove question. https://oeis.org/A233254/internal https://oeis.org/history?seq=A233254"
+    },
+    "dependencies": "Target.lean imports Mathlib for finite types, finite-set cardinality and PowerSeries. The cited theorem is in Trureturing at 5f1bb01d92f79c036c93b564d2a7931573620ef4. Its literal count specializes widthLegal and widthNormal with both prior-color flags false. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233251TriangleStrip.lean#L114-L146 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L232-L255",
+    "domains": "Positive integer heights in the question, natural-number coefficients before casting to ℤ, row indices Fin n, column and color indices Fin 6, and integer formal power series in the target.",
+    "nonvacuity": "The array with every row equal to 0,1,0,1,0,1 satisfies the conditions at any positive height and omits colors 2 through 5. The OEIS data and the pinned one_count give the first count 136. https://oeis.org/A233254/b233254.txt https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L847-L859",
+    "preparer": "site-publication-254c3b7eff58afb0447ea7bfb02db705468b180b",
+    "reviewer": "site-review-FxW8EDRJqHfTJjE04mLI1wwBZwhpUx-xZKip2XqGiZg",
+    "source_sha256": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1",
+    "target_digest": "583f365e36af5e8f43e0e32db86ba5e15ccee9c4721b6f9369518bd50c02fb03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "In revision eight of OEIS A233254, the second entry in the Formula section gives the empirical generating function contributed by Colin Barker on 11 October 2018. The Name section describes the arrays and the Offset section starts the count at height one.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined and tabulated the sequence in 2013. Colin Barker contributed the empirical generating function on 11 October 2018. Trureturing proves the identity for all heights in the cited theorem. Comparing coefficients gives the equivalent fourth-order recurrence with the initial values in the same OEIS entry.",
+    "revision": "254c3b7eff58afb0447ea7bfb02db705468b180b",
+    "sha256": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1"
+  },
+  "source_digest": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1",
+  "sources": {
+    "README.md": {
+      "sha256": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def hardin233254Earlier {n : ℕ} (A : Fin n × Fin 6 → Fin 6)\n    (i : Fin n) (j : Fin 6) (c : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = c\n\nprivate def hardin233254Legal {n : ℕ} (A : Fin n × Fin 6 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 5),\n    A (i, j.castSucc) ≠ A (i, j.succ) ∧\n      (A (i, j.castSucc)).val + (A (i, j.succ)).val ≠ 5) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 5),\n    A (i, j.succ) ≠ A (⟨i.val + 1, h⟩, j.castSucc) ∧\n      (A (i, j.succ)).val + (A (⟨i.val + 1, h⟩, j.castSucc)).val ≠ 5) ∧\n  (∀ (i : Fin n) (j : Fin 6),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) → hardin233254Earlier A i j 1) ∧\n      (A (i, j) = 3 → hardin233254Earlier A i j 2))\n\nnoncomputable def hardin233254Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (hardin233254Legal (n := n))).card\n\nopen PowerSeries in\ndef wishpool_target_prop : Prop :=\n  (1 - 64 * X) * (1 - 1600 * X + 368640 * X ^ 2 - 21233664 * X ^ 3) *\n    (PowerSeries.mk fun n => (hardin233254Count n : ℤ)) =\n      8 * X * (17 - 7488 * X + 974848 * X ^ 2 - 40108032 * X ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "583f365e36af5e8f43e0e32db86ba5e15ccee9c4721b6f9369518bd50c02fb03"
+  },
+  "target_id": "proposition"
+}
