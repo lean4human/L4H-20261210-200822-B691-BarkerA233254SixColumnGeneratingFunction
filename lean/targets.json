@@ -24,6 +24,30 @@
           "value": "该恒等式用一个有理生成函数确定所有计数，并给出正高度计数所满足的四阶整系数递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At height zero the first-cell existential fails. At height one the inter-row test has an empty range. The right neighbor of the first cell is 1 at every positive height. Both the numerator and the target series have zero constant coefficient.",
+        "correspondence": {
+          "conclusion": "The ordinary generating function of these positive-height counts is Barker’s displayed rational function.",
+          "correspondence": "The Lean proposition uses a(0)=0 and multiplies by the denominator in ℤ[[x]]. The denominator is a unit because its constant coefficient is 1. The English and Chinese formulas have the same literal coefficients and signs.",
+          "definitions": "An n-by-six array is a function from the row and column indices to colors 0 through 5. The count is a filtered finite cardinality over normalized arrays.",
+          "hypotheses": "The upper-left color is 0. Horizontal and antidiagonal bonds require distinct colors with sum unequal to 5. In row-major order each 2, 3 or 4 requires a preceding 1, and each 3 requires a preceding 2.",
+          "reviewer": "site-review-FxW8EDRJqHfTJjE04mLI1wwBZwhpUx-xZKip2XqGiZg",
+          "scope": "The source formula and target concern all heights of the fixed width six. The pinned result proves precisely this identity for its literal filtered count. Coefficient comparison recovers the equivalent first FORMULA entry with the first four positive terms as initial conditions. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L232-L255 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L861-L899",
+          "source_statement": "OEIS A233254 revision 8, NAME and OFFSET, and FORMULA item 2, signed Colin Barker on 11 October 2018. The frozen bilingual manuscript poses the empirical identity as a prove-or-disprove question. https://oeis.org/A233254/internal https://oeis.org/history?seq=A233254"
+        },
+        "dependencies": "Target.lean imports Mathlib for finite types, finite-set cardinality and PowerSeries. The cited theorem is in Trureturing at 5f1bb01d92f79c036c93b564d2a7931573620ef4. Its literal count specializes widthLegal and widthNormal with both prior-color flags false. https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233251TriangleStrip.lean#L114-L146 https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L232-L255",
+        "domains": "Positive integer heights in the question, natural-number coefficients before casting to ℤ, row indices Fin n, column and color indices Fin 6, and integer formal power series in the target.",
+        "evidence": {
+          "audit_sha256": "18bd0d08ad92d959a40fa05ed6ad5a0642a1530c8099f1b3f390a07c7d007cdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17c3d63c3b98d73a04d5e75f7d3576f8f0252aa0fa4d1b99087a37671bc34863"
+        },
+        "nonvacuity": "The array with every row equal to 0,1,0,1,0,1 satisfies the conditions at any positive height and omits colors 2 through 5. The OEIS data and the pinned one_count give the first count 136. https://oeis.org/A233254/b233254.txt https://github.com/the-omega-institute/trureturing/blob/5f1bb01d92f79c036c93b564d2a7931573620ef4/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233254TriangleStrip.lean#L847-L859",
+        "preparer": "site-publication-254c3b7eff58afb0447ea7bfb02db705468b180b",
+        "reviewer": "site-review-FxW8EDRJqHfTJjE04mLI1wwBZwhpUx-xZKip2XqGiZg",
+        "source_sha256": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1",
+        "target_digest": "583f365e36af5e8f43e0e32db86ba5e15ccee9c4721b6f9369518bd50c02fb03"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "254c3b7eff58afb0447ea7bfb02db705468b180b",
         "sha256": "bb2bd335962fa4eb6d38ac4b336aea26671b322978b33e3b2dd5a9720105c4d1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "583f365e36af5e8f43e0e32db86ba5e15ccee9c4721b6f9369518bd50c02fb03"
     }
   }
